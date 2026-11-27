@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KueKita - Kumpulan Resep Kue</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FAF7F2;
+            color: #3B2923;
+        }
+
+        .warna-cokelat {
+            background-color: #6B3E2E;
+        }
+
+        .tombol-bahasa {
+            border: 1px solid #6B3E2E;
+            color: #6B3E2E;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tombol-bahasa.active {
+            background-color: #6B3E2E;
+            color: white;
+        }
+
+        .hero {
+            background:
+                linear-gradient(rgba(40, 25, 18, 0.55), rgba(40, 25, 18, 0.55)),
+                url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .filter-btn.active {
+            background-color: #6B3E2E;
+            color: white;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <a href="#home" class="text-3xl font-extrabold text-[#6B3E2E]">
+                KueKita<span class="text-[#B87950]">.</span>
+            </a>
+
+            <div class="flex items-center gap-7">
+
+                <div class="hidden md:flex gap-8 font-medium">
+                    <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
+                    <a href="#recipes" data-id="Resep Kue" data-en="Recipes">Resep Kue</a>
+                    <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
+                </div>
+
+                <div class="flex gap-3">
+                    <button id="btnIndonesia" class="tombol-bahasa active">
+                        ID
+                    </button>
+
+                    <button id="btnEnglish" class="tombol-bahasa">
+                        EN
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="px-6 pt-0 pb-12">
+        <div class="hero max-w-7xl mx-auto rounded-[35px] min-h-[630px] flex items-center">
+
+            <div class="px-8 md:px-24 text-white max-w-2xl">
+
+                <p class="text-[#F5C69F] text-lg mb-5 font-medium"
+                   data-id="KUMPULAN RESEP KUE"
+                   data-en="CAKE RECIPE COLLECTION">
+                    KUMPULAN RESEP KUE
+                </p>
+
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-7 leading-tight"
+                    data-id="Temukan Resep Kue Favoritmu"
+                    data-en="Find Your Favorite Cake Recipes">
+                    Temukan Resep Kue Favoritmu
+                </h1>
+
+                <p class="text-lg md:text-xl mb-12"
+                   data-id="Jelajahi berbagai resep kue yang lezat dan mudah dibuat di rumah."
+                   data-en="Explore delicious cake recipes that are easy to make at home.">
+                    Jelajahi berbagai resep kue yang lezat dan mudah dibuat di rumah.
+                </p>
+
+                <a href="#recipes"
+                   class="inline-block bg-[#B87950] hover:bg-[#965D3D] text-white px-11 py-5 rounded-full font-semibold text-lg transition"
+                   data-id="Jelajahi Resep"
+                   data-en="Explore Recipes">
+                    Jelajahi Resep
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEP -->
+    <section id="recipes" class="max-w-7xl mx-auto px-6 py-12">
+
+        <div class="text-center mb-10">
+            <p class="text-[#B87950] font-semibold mb-3"
+               data-id="INSPIRASI MEMBUAT KUE"
+               data-en="BAKING INSPIRATION">
+                INSPIRASI MEMBUAT KUE
+            </p>
+
+            <h2 class="text-3xl md:text-4xl font-bold"
+                data-id="Temukan Resep Favoritmu"
+                data-en="Find Your Favorite Recipes">
+                Temukan Resep Favoritmu
+            </h2>
+
+            <p class="text-gray-600 mt-3"
+               data-id="Pilih berbagai resep kue yang ingin kamu coba."
+               data-en="Choose from different cake recipes you want to try.">
+                Pilih berbagai resep kue yang ingin kamu coba.
+            </p>
+        </div>
+
+        <!-- PENCARIAN -->
+        <form id="searchForm" class="max-w-2xl mx-auto flex gap-3 mb-8">
+
+            <input
+                type="text"
+                id="searchInput"
+                class="flex-1 border border-[#E3D7CB] rounded-full px-6 py-4 outline-none focus:border-[#B87950]"
+                placeholder="Cari resep kue..."
+            >
+
+            <button type="submit"
+                class="warna-cokelat text-white px-7 rounded-full hover:bg-[#89533E]"
+                data-id="Cari"
+                data-en="Search">
+                Cari
+            </button>
+
+        </form>
+
+        <!-- FILTER -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+
+            <button class="filter-btn active border border-[#6B3E2E] px-6 py-2 rounded-full"
+                data-filter="all"
+                data-id="Semua"
+                data-en="All">
+                Semua
+            </button>
+
+            <button class="filter-btn border border-[#6B3E2E] px-6 py-2 rounded-full"
+                data-filter="brownie"
+                data-id="Brownies"
+                data-en="Brownies">
+                Brownies
+            </button>
+
+            <button class="filter-btn border border-[#6B3E2E] px-6 py-2 rounded-full"
+                data-filter="cookie"
+                data-id="Cookies"
+                data-en="Cookies">
+                Cookies
+            </button>
+
+            <button class="filter-btn border border-[#6B3E2E] px-6 py-2 rounded-full"
+                data-filter="cake"
+                data-id="Bolu & Cake"
+                data-en="Cakes">
+                Bolu & Cake
+            </button>
+
+            <button class="filter-btn border border-[#6B3E2E] px-6 py-2 rounded-full"
+                data-filter="cupcake"
+                data-id="Cupcake"
+                data-en="Cupcakes">
+                Cupcake
+            </button>
+
+            <button class="filter-btn border border-[#6B3E2E] px-6 py-2 rounded-full"
+                data-filter="other"
+                data-id="Lainnya"
+                data-en="Others">
+                Lainnya
+            </button>
+
+        </div>
+
+        <!-- ACAK -->
+        <div class="text-center mb-8">
+            <button id="randomBtn"
+                class="bg-[#B87950] text-white px-7 py-3 rounded-full hover:bg-[#965D3D]"
+                data-id="Resep Acak"
+                data-en="Random Recipe">
+                Resep Acak
+            </button>
+        </div>
+
+        <!-- LOADING -->
+        <p id="loading" class="text-center py-10 text-gray-500"
+           data-id="Sedang memuat resep..."
+           data-en="Loading recipes...">
+            Sedang memuat resep...
+        </p>
+
+        <!-- ERROR -->
+        <p id="errorMessage" class="text-center text-red-600 hidden py-5"></p>
+
+        <!-- DAFTAR RESEP -->
+        <div id="recipeList"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        </div>
+
+    </section>
+
+    <!-- TENTANG -->
+    <section id="about" class="bg-[#F0E8DE] py-16 px-6 mt-16">
+
+        <div class="max-w-4xl mx-auto text-center">
+
+            <h2 class="text-3xl font-bold mb-5"
+                data-id="Tentang KueKita"
+                data-en="About KueKita">
+                Tentang KueKita
+            </h2>
+
+            <p class="text-gray-700 leading-relaxed"
+               data-id="KueKita merupakan website yang menyediakan berbagai inspirasi resep kue. Mulai dari brownies, cookies, bolu, hingga berbagai jenis kue lainnya. Website ini membantu kamu menemukan resep dan cara membuat kue dengan mudah."
+               data-en="KueKita is a website that provides various cake recipe inspirations, from brownies and cookies to sponge cakes and many other desserts. This website helps you discover recipes and learn how to bake them easily.">
+                KueKita merupakan website yang menyediakan berbagai inspirasi resep kue. Mulai dari brownies, cookies, bolu, hingga berbagai jenis kue lainnya. Website ini membantu kamu menemukan resep dan cara membuat kue dengan mudah.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#6B3E2E] text-white text-center py-6">
+        <p>&copy; 2026 KueKita. All Rights Reserved.</p>
+    </footer>
+
+    <!-- MODAL DETAIL RESEP -->
+    <div id="recipeModal"
+         class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+
+            <div class="flex justify-between items-center p-5 border-b sticky top-0 bg-white">
+                <h2 id="modalTitle" class="text-xl font-bold"></h2>
+
+                <button id="closeModal"
+                    class="text-3xl text-gray-500 hover:text-red-500">
+                    &times;
+                </button>
+            </div>
+
+            <div id="modalContent" class="p-6"></div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
